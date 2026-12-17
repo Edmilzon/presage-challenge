@@ -47,6 +47,10 @@ header h1 { font-size: 16px; margin: 0; }
 .status-error { color: var(--err); border-color: var(--err); }
 
 /* --- Consent gate --- */
+/* Same gotcha as .error-banner below: a plain class selector ties with the
+   UA's [hidden] rule on specificity, so without this override, setting the
+   `hidden` attribute from JS would not actually hide the overlay. */
+.consent-gate[hidden] { display: none !important; }
 .consent-gate {
   position: fixed;
   inset: 0;
