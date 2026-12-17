@@ -1,0 +1,29 @@
+{
+  "name": "presage-challenge",
+  "version": "0.1.0",
+  "description": "Presage DEV Challenge submission: live cardiac/breathing vitals from camera using SmartSpectra Node SDK + Electron",
+  "main": "src/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "esbuild src/renderer.js --bundle --outfile=dist/renderer.bundle.js --platform=browser --format=iife --log-level=warning",
+    "start": "npm run build && electron .",
+    "watch": "esbuild src/renderer.js --bundle --outfile=dist/renderer.bundle.js --platform=browser --format=iife --watch"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@smartspectra/node-sdk": "^3.5.0",
+    "chart.js": "^4.6.3",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "esbuild": "^0.28.2"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true,
+    "koffi@2.16.4": true,
+    "protobufjs@7.6.6": true,
+    "esbuild@0.28.2": true
+  }
+}

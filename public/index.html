@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; media-src blob:;" />
+  <title>Vitals from Camera — Presage Challenge</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Vitals from Camera</h1>
+    <span id="status-badge" class="status status-uninitialized">Sin iniciar</span>
+  </header>
+
+  <section id="consent-gate" class="consent-gate">
+    <div class="consent-card">
+      <h2>Consentimiento y manejo de datos</h2>
+      <ul>
+        <li>Esta app usa tu cámara localmente para estimar pulso y respiración a partir de pequeños cambios de color/movimiento en tu piel (fotopletismografía remota).</li>
+        <li>El video de tu cámara no se graba ni se guarda en disco. Los cuadros de video se envían al SDK de Presage (SmartSpectra), que procesa la señal y se comunica con la API de Presage para calcular las métricas.</li>
+        <li>No se realizan diagnósticos médicos ni se toman decisiones clínicas con estos datos. Es una demo con fines de aprendizaje/bienestar general.</li>
+        <li>Puedes detener la medición en cualquier momento con el botón "Detener"; la cámara se libera de inmediato.</li>
+      </ul>
+      <label class="consent-check">
+        <input type="checkbox" id="consent-checkbox" />
+        Entiendo y doy mi consentimiento para usar la cámara en esta sesión.
+      </label>
+      <button id="btn-consent" type="button" disabled>Continuar</button>
+    </div>
+  </section>
+
+  <div id="error-banner" class="error-banner" hidden>
+    <span id="error-code" class="error-code">—</span>
+    <span id="error-message" class="error-message"></span>
+  </div>
+
+  <main id="app-main" hidden>
+    <section class="left-col">
+      <div class="preview">
+        <video id="preview" autoplay playsinline muted></video>
+        <div id="validation" class="hint">Presiona <strong>Iniciar</strong> cuando estés listo.</div>
+      </div>
+
+      <div class="readouts">
+        <div class="readout">
+          <div class="readout-label">Pulso</div>
+          <div class="readout-value"><span id="readout-pulse">—</span> <span class="readout-unit">BPM</span></div>
+        </div>
+        <div class="readout">
+          <div class="readout-label">Respiración</div>
+          <div class="readout-value"><span id="readout-breathing">—</span> <span class="readout-unit">resp/min</span></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btn-start" type="button">Iniciar</button>
+        <button id="btn-stop" type="button" disabled>Detener</button>
+      </div>
+    </section>
+
+    <section class="right-col">
+      <div class="chart-panel">
+        <div class="chart-header">
+          <div class="chart-title">Pulso</div>
+          <div class="chart-unit">BPM</div>
+        </div>
+        <div class="chart-canvas-wrap"><canvas id="chart-pulse"></canvas></div>
+      </div>
+      <div class="chart-panel">
+        <div class="chart-header">
+          <div class="chart-title">Frecuencia respiratoria</div>
+          <div class="chart-unit">resp/min</div>
+        </div>
+        <div class="chart-canvas-wrap"><canvas id="chart-breathing"></canvas></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Submission para el <strong>Presage Challenge</strong> (DEV.to). Requiere tu propia API key de
+    <code>physiology.presagetech.com</code> en el archivo <code>.env</code>.
+  </footer>
+
+  <script src="../dist/renderer.bundle.js"></script>
+</body>
+</html>
